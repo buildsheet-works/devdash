@@ -245,7 +245,7 @@ int main(int argc, char* argv[]) {
         devtools->registerWindow("headunit", headunitWindow->window());
     }
 
-    if (!devtools->start(18080)) {
+    if (!devtools->start()) {
         qWarning() << "Failed to start DevTools server (MCP integration disabled)";
     }
 

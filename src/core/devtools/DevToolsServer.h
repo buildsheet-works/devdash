@@ -57,6 +57,8 @@ public:
      */
     ~DevToolsServer() override;
 
+    static constexpr quint16 DEFAULT_PORT = 18080;
+
     // Non-copyable, non-movable (QObject-based)
     DevToolsServer(const DevToolsServer&) = delete;
     DevToolsServer& operator=(const DevToolsServer&) = delete;
@@ -65,10 +67,10 @@ public:
 
     /**
      * @brief Start the HTTP server.
-     * @param port Port to listen on (default: 18080)
+     * @param port Port to listen on (default: DEFAULT_PORT)
      * @return true if server started successfully
      */
-    [[nodiscard]] bool start(quint16 port = 18080);
+    [[nodiscard]] bool start(quint16 port = DEFAULT_PORT);
 
     /**
      * @brief Stop the HTTP server.

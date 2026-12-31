@@ -19,6 +19,16 @@
 
 namespace devdash {
 
+namespace {
+
+constexpr int HTTP_OK = 200;
+constexpr int HTTP_BAD_REQUEST = 400;
+constexpr int HTTP_NOT_FOUND = 404;
+constexpr int HTTP_METHOD_NOT_ALLOWED = 405;
+constexpr int MAX_LOG_COUNT = 1000;
+
+} // namespace
+
 //=============================================================================
 // Construction / Destruction
 //=============================================================================
@@ -122,14 +132,14 @@ void DevToolsServer::handleRequest(QTcpSocket* socket, const QByteArray& request
     QStringList lines = request.split("\r\n");
 
     if (lines.isEmpty()) {
-        sendResponse(socket, 400, "Bad Request", "text/plain", "Invalid HTTP request");
+        sendResponse(socket, HTTP_BAD_REQUEST, "Bad Request", "text/plain", "Invalid HTTP request");
         return;
     }
 
     // Parse request line: "GET /api/state HTTP/1.1"
     QStringList requestLine = lines.first().split(' ');
     if (requestLine.size() < 2) {
-        sendResponse(socket, 400, "Bad Request", "text/plain", "Invalid request line");
+        sendResponse(socket, HTTP_BAD_REQUEST, "Bad Request", "text/plain", "Invalid request line");
         return;
     }
 
@@ -137,7 +147,7 @@ void DevToolsServer::handleRequest(QTcpSocket* socket, const QByteArray& request
     QString path = requestLine[1];
 
     if (method != "GET") {
-        sendResponse(socket, 405, "Method Not Allowed", "text/plain",
+        sendResponse(socket, HTTP_METHOD_NOT_ALLOWED, "Method Not Allowed", "text/plain",
                      "Only GET requests are supported");
         return;
     }
@@ -160,7 +170,7 @@ void DevToolsServer::handleRequest(QTcpSocket* socket, const QByteArray& request
     } else if (urlPath == "/api/logs") {
         handleLogsEndpoint(socket, url.query());
     } else {
-        sendResponse(socket, 404, "Not Found", "text/plain",
+        sendResponse(socket, HTTP_NOT_FOUND, "Not Found", "text/plain",
                      "Endpoint not found. Available: /api/state, /api/warnings, "
                      "/api/screenshot?window=<name>, /api/windows, /api/logs");
     }
@@ -190,11 +200,11 @@ void DevToolsServer::sendResponse(QTcpSocket* socket, int statusCode,
 
 void DevToolsServer::sendJsonResponse(QTcpSocket* socket, const QJsonObject& json) {
     QJsonDocument doc(json);
-    sendResponse(socket, 200, "OK", "application/json", doc.toJson(QJsonDocument::Compact));
+    sendResponse(socket, HTTP_OK, "OK", "application/json", doc.toJson(QJsonDocument::Compact));
 }
 
 void DevToolsServer::sendImageResponse(QTcpSocket* socket, const QByteArray& imageData) {
-    sendResponse(socket, 200, "OK", "image/png", imageData);
+    sendResponse(socket, HTTP_OK, "OK", "image/png", imageData);
 }
 
 //=============================================================================
@@ -244,14 +254,14 @@ void DevToolsServer::handleWarningsEndpoint(QTcpSocket* socket) {
 
 void DevToolsServer::handleScreenshotEndpoint(QTcpSocket* socket, const QString& windowParam) {
     if (windowParam.isEmpty()) {
-        sendResponse(socket, 400, "Bad Request", "text/plain",
+        sendResponse(socket, HTTP_BAD_REQUEST, "Bad Request", "text/plain",
                      "Missing 'window' parameter. Example: /api/screenshot?window=cluster");
         return;
     }
 
     QImage screenshot = captureWindow(windowParam);
     if (screenshot.isNull()) {
-        sendResponse(socket, 404, "Not Found", "text/plain",
+        sendResponse(socket, HTTP_NOT_FOUND, "Not Found", "text/plain",
                      "Window '" + windowParam.toUtf8() + "' not found or not available");
         return;
     }
@@ -293,7 +303,7 @@ void DevToolsServer::handleLogsEndpoint(QTcpSocket* socket, const QString& query
 
     // Parse query parameters
     int count = query.queryItemValue("count").toInt();
-    if (count <= 0 || count > 1000) {
+    if (count <= 0 || count > MAX_LOG_COUNT) {
         count = LogManager::DEFAULT_LOG_COUNT;
     }
 

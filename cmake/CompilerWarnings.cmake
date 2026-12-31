@@ -42,4 +42,12 @@ function(set_project_warnings target_name)
     endif()
 
     target_compile_options(${target_name} PRIVATE ${PROJECT_WARNINGS})
+
+    # Code that Qt generates from QML can't be fixed here, so its warnings never fail the build.
+    get_target_property(TARGET_SOURCES ${target_name} SOURCES)
+    foreach(source ${TARGET_SOURCES})
+        if(source MATCHES "/\\.rcc/")
+            set_property(SOURCE ${source} APPEND PROPERTY COMPILE_OPTIONS -Wno-error)
+        endif()
+    endforeach()
 endfunction()

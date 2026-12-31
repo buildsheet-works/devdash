@@ -22,6 +22,10 @@ add_library(devdash_core STATIC
 target_include_directories(devdash_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
     ${CMAKE_CURRENT_SOURCE_DIR}/..
+)
+
+# SYSTEM, or clang-tidy lints this library: its folder, concurrentqueue-src/, matches HeaderFilterRegex.
+target_include_directories(devdash_core SYSTEM PUBLIC
     ${concurrentqueue_SOURCE_DIR}
 )
 

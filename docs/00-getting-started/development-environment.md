@@ -15,7 +15,7 @@ The easiest way to get started is using VS Code's Dev Containers extension, whic
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourorg/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # 2. Open in VS Code

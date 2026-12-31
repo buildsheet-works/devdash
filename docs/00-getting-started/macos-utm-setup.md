@@ -74,7 +74,7 @@ Once Ubuntu boots and you log in:
 
 ```bash
 # Clone devdash (or use shared folder)
-git clone https://github.com/your-org/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # Run the automated setup script

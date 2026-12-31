@@ -1,5 +1,6 @@
 #include "ChannelUpdateQueue.h"
-#include <utility>  // for std::move
+
+#include <utility> // for std::move
 
 namespace devdash {
 
@@ -61,8 +62,7 @@ std::size_t ChannelUpdateQueue::dequeueBulk(std::vector<ChannelUpdate>& updates,
     updates.resize(currentSize + batchSize);
 
     // Try to dequeue up to batchSize items
-    const std::size_t dequeued =
-        m_queue.try_dequeue_bulk(updates.data() + currentSize, batchSize);
+    const std::size_t dequeued = m_queue.try_dequeue_bulk(updates.data() + currentSize, batchSize);
 
     // Resize to actual number of items dequeued
     updates.resize(currentSize + dequeued);

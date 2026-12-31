@@ -1,7 +1,7 @@
 # /dev/dash
 
-[![CI](https://github.com/yourorg/devdash/workflows/CI/badge.svg)](https://github.com/yourorg/devdash/actions)
-[![codecov](https://codecov.io/gh/yourorg/devdash/branch/main/graph/badge.svg)](https://codecov.io/gh/yourorg/devdash)
+[![CI](https://github.com/buildsheet-works/devdash/workflows/CI/badge.svg)](https://github.com/buildsheet-works/devdash/actions)
+[![codecov](https://codecov.io/gh/buildsheet-works/devdash/branch/main/graph/badge.svg)](https://codecov.io/gh/buildsheet-works/devdash)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](https://isocpp.org/std/the-standard)
 [![Qt](https://img.shields.io/badge/Qt-6.5%2B-green.svg)](https://www.qt.io/)
@@ -34,7 +34,7 @@ The fastest way to get started:
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourorg/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # Open in VS Code

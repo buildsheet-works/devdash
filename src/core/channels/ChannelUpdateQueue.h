@@ -1,7 +1,9 @@
 #pragma once
 
 #include "core/channels/ChannelTypes.h"
+
 #include <QString>
+
 #include <concurrentqueue.h>
 #include <vector>
 

@@ -541,6 +541,6 @@ Before submitting your adapter:
 
 If you run into issues:
 
-1. Check the [GitHub Issues](https://github.com/yourorg/devdash/issues)
+1. Check the [GitHub Issues](https://github.com/buildsheet-works/devdash/issues)
 2. Look at existing adapter implementations for reference
-3. Ask in [GitHub Discussions](https://github.com/yourorg/devdash/discussions)
+3. Ask in [GitHub Discussions](https://github.com/buildsheet-works/devdash/discussions)

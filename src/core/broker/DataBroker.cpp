@@ -65,8 +65,7 @@ QHash<int, QString> loadGearMappingFromProfile(const QJsonObject& profile) {
             const QString gearLabel = it.value().toString();
 
             if (!conversionOk) {
-                qWarning() << "DataBroker: Invalid gear mapping key (must be numeric):"
-                           << it.key();
+                qWarning() << "DataBroker: Invalid gear mapping key (must be numeric):" << it.key();
                 continue;
             }
 
@@ -162,7 +161,7 @@ void DataBroker::initializeChannelHandlers() {
         auto gearInt = static_cast<int>(value);
 
         // Look up gear label from profile mapping
-        QString gearStr = m_gearMapping.value(gearInt, "N");  // Default to "N" if not found
+        QString gearStr = m_gearMapping.value(gearInt, "N"); // Default to "N" if not found
 
         if (m_gear != gearStr) {
             m_gear = gearStr;
@@ -295,7 +294,7 @@ void DataBroker::processQueue() {
     const std::size_t dequeued = m_updateQueue.dequeueBulk(updates);
 
     if (dequeued == 0) {
-        return;  // No updates to process
+        return; // No updates to process
     }
 
     qCDebug(logBroker) << "Processing" << dequeued << "updates from queue";
@@ -304,7 +303,7 @@ void DataBroker::processQueue() {
     for (const auto& update : updates) {
         if (!update.value.valid) {
             qCDebug(logBroker) << "Skipping invalid value for" << update.channelName;
-            continue;  // Skip invalid values
+            continue; // Skip invalid values
         }
 
         // Map protocol channel name to standard channel
@@ -319,13 +318,12 @@ void DataBroker::processQueue() {
                 qCCritical(logBroker) << "UNMAPPED CHANNEL:" << update.channelName
                                       << "- Check profile channelMappings!";
                 qCCritical(logBroker) << "Available mappings:" << m_channelMappings.keys();
-                qCCritical(logBroker)
-                    << "This indicates a mismatch between protocol and profile.";
+                qCCritical(logBroker) << "This indicates a mismatch between protocol and profile.";
                 qCCritical(logBroker) << "Expected one of:" << m_channelMappings.keys();
 
                 m_warnedUnmappedChannels.insert(update.channelName);
             }
-            continue;  // Unmapped channel
+            continue; // Unmapped channel
         }
 
         qCDebug(logBroker) << "Mapped" << update.channelName
@@ -343,8 +341,8 @@ void DataBroker::processQueue() {
 }
 
 void DataBroker::onChannelUpdated(const QString& channelName, const ChannelValue& value) {
-    qDebug() << "DataBroker: onChannelUpdated:" << channelName << "=" << value.value
-             << value.unit << "(valid:" << value.valid << ")";
+    qDebug() << "DataBroker: onChannelUpdated:" << channelName << "=" << value.value << value.unit
+             << "(valid:" << value.valid << ")";
     // Enqueue update for batch processing by the 60Hz timer
     if (!m_updateQueue.enqueue(channelName, value)) {
         qWarning() << "DataBroker: Failed to enqueue update for channel:" << channelName;

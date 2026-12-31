@@ -1,9 +1,11 @@
 #pragma once
 
 #include "core/channels/ChannelTypes.h"
+
 #include <QObject>
 #include <QString>
 #include <QVariant>
+
 #include <optional>
 
 namespace devdash {

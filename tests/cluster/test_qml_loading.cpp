@@ -6,9 +6,7 @@
  * and initialization issues that would otherwise only show up at runtime.
  */
 
-#include <catch2/catch_test_macros.hpp>
-
-#include <iostream>
+#include "core/broker/DataBroker.h"
 
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
@@ -16,7 +14,8 @@
 #include <QQuickWindow>
 #include <QTest>
 
-#include "core/broker/DataBroker.h"
+#include <catch2/catch_test_macros.hpp>
+#include <iostream>
 
 namespace devdash {
 
@@ -41,14 +40,15 @@ TEST_CASE("ClusterMain.qml loads without errors", "[qml][cluster]") {
 
     // Capture any QML errors during load
     bool hasErrors = false;
-    QObject::connect(&engine, &QQmlApplicationEngine::warnings, [&hasErrors](const QList<QQmlError>& warnings) {
-        hasErrors = true;
-        std::cerr << "\n=== ClusterMain.qml QML Errors ===" << std::endl;
-        for (const auto& error : warnings) {
-            std::cerr << "  " << error.toString().toStdString() << std::endl;
-        }
-        std::cerr << "==================================\n" << std::endl;
-    });
+    QObject::connect(&engine, &QQmlApplicationEngine::warnings,
+                     [&hasErrors](const QList<QQmlError>& warnings) {
+                         hasErrors = true;
+                         std::cerr << "\n=== ClusterMain.qml QML Errors ===" << std::endl;
+                         for (const auto& error : warnings) {
+                             std::cerr << "  " << error.toString().toStdString() << std::endl;
+                         }
+                         std::cerr << "==================================\n" << std::endl;
+                     });
 
     // Load ClusterMain.qml (same way as real app)
     engine.load(QUrl("qrc:/DevDash/Cluster/qml/ClusterMain.qml"));
@@ -113,7 +113,8 @@ TEST_CASE("DevDash.Cluster module is importable", "[qml][cluster]") {
         Item {
             // Just test that import works
         }
-    )", QUrl());
+    )",
+                      QUrl());
 
     REQUIRE(component.status() != QQmlComponent::Error);
     if (component.status() == QQmlComponent::Error) {

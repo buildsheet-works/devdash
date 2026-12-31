@@ -48,7 +48,7 @@ namespace devdash {
  * @note Single Responsibility: Protocol parsing only, no I/O operations.
  */
 class PD16Protocol {
-public:
+  public:
     /**
      * @brief PD16 device ID (determines base CAN address).
      *
@@ -188,7 +188,7 @@ public:
      */
     [[nodiscard]] static uint16_t decodeUint16(const QByteArray& payload, int offset);
 
-private:
+  private:
     DeviceId m_deviceId = DeviceId::A;
     uint32_t m_baseId = 0;
     QString m_devicePrefix;

@@ -23,6 +23,8 @@ jobs:
             qt6-multimedia-dev qt6-serialbus-dev \
             qml6-module-qtquick qml6-module-qtquick-controls \
             qml6-module-qtquick-layouts qml6-module-qtquick-shapes \
+            qml6-module-qtquick-window qml6-module-qtqml-workerscript \
+            qml6-module-qtquick-templates \
             libgl1-mesa-dev
 
       - name: Configure
@@ -55,6 +57,8 @@ jobs:
             qt6-multimedia-dev qt6-serialbus-dev \
             qml6-module-qtquick qml6-module-qtquick-controls \
             qml6-module-qtquick-layouts qml6-module-qtquick-shapes \
+            qml6-module-qtquick-window qml6-module-qtqml-workerscript \
+            qml6-module-qtquick-templates \
             libgl1-mesa-dev
 
       - name: Configure with clang-tidy
@@ -81,11 +85,13 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            cmake ninja-build gcovr \
+            cmake ninja-build gcovr llvm \
             qt6-base-dev qt6-declarative-dev \
             qt6-multimedia-dev qt6-serialbus-dev \
             qml6-module-qtquick qml6-module-qtquick-controls \
             qml6-module-qtquick-layouts qml6-module-qtquick-shapes \
+            qml6-module-qtquick-window qml6-module-qtqml-workerscript \
+            qml6-module-qtquick-templates \
             libgl1-mesa-dev
 
       - name: Configure with coverage
@@ -102,7 +108,8 @@ jobs:
 
       - name: Generate coverage report
         run: |
-          gcovr --root . \
+          gcovr build/dev/src --root . \
+            --gcov-executable "llvm-cov gcov" \
             --filter src/ \
             --exclude tests/ \
             --exclude build/ \

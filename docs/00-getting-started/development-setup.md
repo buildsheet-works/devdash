@@ -111,7 +111,7 @@ Inside the Ubuntu VM (directly or via SSH):
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-org/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # Open in VS Code (if running VS Code in VM)
@@ -151,7 +151,7 @@ brew install --cask docker
 open -a Docker
 
 # Clone and open in Dev Container
-git clone https://github.com/your-org/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 code .
 # Cmd+Shift+P → "Dev Containers: Reopen in Container"
@@ -195,7 +195,7 @@ ip link show vcan0
 #### 3. Open in Dev Container
 
 ```bash
-git clone https://github.com/your-org/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 code .
 ```
@@ -242,7 +242,7 @@ ip link show vcan0
 
 ```bash
 # In WSL2 terminal
-git clone https://github.com/your-org/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 code .
 ```

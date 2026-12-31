@@ -17,11 +17,12 @@ HeadUnitWindow::HeadUnitWindow(DataBroker* dataBroker, QObject* parent)
     m_engine->rootContext()->setContextProperty("dataBroker", m_dataBroker);
 
     // Capture QML errors and warnings
-    QObject::connect(m_engine.get(), &QQmlApplicationEngine::warnings, [](const QList<QQmlError>& warnings) {
-        for (const auto& warning : warnings) {
-            qCCritical(logHeadUnit) << "QML Error:" << warning.toString();
-        }
-    });
+    QObject::connect(m_engine.get(), &QQmlApplicationEngine::warnings,
+                     [](const QList<QQmlError>& warnings) {
+                         for (const auto& warning : warnings) {
+                             qCCritical(logHeadUnit) << "QML Error:" << warning.toString();
+                         }
+                     });
 }
 
 HeadUnitWindow::~HeadUnitWindow() = default;
@@ -36,12 +37,14 @@ void HeadUnitWindow::show(int screen) {
         return;
     }
 
-    qCInfo(logHeadUnit) << "QML loaded successfully, root objects count:" << m_engine->rootObjects().size();
+    qCInfo(logHeadUnit) << "QML loaded successfully, root objects count:"
+                        << m_engine->rootObjects().size();
 
     m_window = qobject_cast<QQuickWindow*>(m_engine->rootObjects().first());
     if (!m_window) {
         qCCritical(logHeadUnit) << "Root object is not a Window";
-        qCCritical(logHeadUnit) << "Root object type:" << m_engine->rootObjects().first()->metaObject()->className();
+        qCCritical(logHeadUnit) << "Root object type:"
+                                << m_engine->rootObjects().first()->metaObject()->className();
         return;
     }
 

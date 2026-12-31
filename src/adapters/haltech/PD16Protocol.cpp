@@ -145,11 +145,11 @@ constexpr uint8_t PIN_STATE_8A_MASK = 0x07;
 
 /// Static table mapping IOType enum to string names
 const std::array<QString, 5> IO_TYPE_NAMES = {
-    QStringLiteral("25A"),  // Output25A
-    QStringLiteral("8A"),   // Output8A
-    QStringLiteral("HBO"),  // HalfBridge
-    QStringLiteral("SPI"),  // SpeedPulse
-    QStringLiteral("AVI")   // AnalogVoltage
+    QStringLiteral("25A"), // Output25A
+    QStringLiteral("8A"),  // Output8A
+    QStringLiteral("HBO"), // HalfBridge
+    QStringLiteral("SPI"), // SpeedPulse
+    QStringLiteral("AVI")  // AnalogVoltage
 };
 
 } // anonymous namespace
@@ -165,20 +165,20 @@ PD16Protocol::PD16Protocol() {
 
 void PD16Protocol::initializeFallbackDecoders() {
     // Frame offset → decoder function mapping (fallback when no JSON loaded)
-    m_frameDecoders[FRAME_OFFSET_INPUT_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeInputStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_INPUT_STATUS] = [this](const QByteArray& payload,
+                                                        const QString& prefix) {
+        return decodeInputStatus(payload, prefix);
+    };
 
-    m_frameDecoders[FRAME_OFFSET_OUTPUT_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeOutputStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_OUTPUT_STATUS] = [this](const QByteArray& payload,
+                                                         const QString& prefix) {
+        return decodeOutputStatus(payload, prefix);
+    };
 
-    m_frameDecoders[FRAME_OFFSET_DEVICE_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeDeviceStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_DEVICE_STATUS] = [this](const QByteArray& payload,
+                                                         const QString& prefix) {
+        return decodeDeviceStatus(payload, prefix);
+    };
 
     // IO type → output status handler mapping
     m_outputStatusHandlers[IOType::Output25A] = &PD16Protocol::decodeOutput25AStatus;
@@ -233,20 +233,20 @@ void PD16Protocol::buildDecoderTablesFromJson() {
     // This structure supports future JSON-driven configuration
 
     // Frame decoders - these would be built from JSON "frames" section
-    m_frameDecoders[FRAME_OFFSET_INPUT_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeInputStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_INPUT_STATUS] = [this](const QByteArray& payload,
+                                                        const QString& prefix) {
+        return decodeInputStatus(payload, prefix);
+    };
 
-    m_frameDecoders[FRAME_OFFSET_OUTPUT_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeOutputStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_OUTPUT_STATUS] = [this](const QByteArray& payload,
+                                                         const QString& prefix) {
+        return decodeOutputStatus(payload, prefix);
+    };
 
-    m_frameDecoders[FRAME_OFFSET_DEVICE_STATUS] =
-        [this](const QByteArray& payload, const QString& prefix) {
-            return decodeDeviceStatus(payload, prefix);
-        };
+    m_frameDecoders[FRAME_OFFSET_DEVICE_STATUS] = [this](const QByteArray& payload,
+                                                         const QString& prefix) {
+        return decodeDeviceStatus(payload, prefix);
+    };
 
     // IO type handlers - these would be built from JSON "io_types" section
     m_outputStatusHandlers[IOType::Output25A] = &PD16Protocol::decodeOutput25AStatus;
@@ -302,10 +302,7 @@ PD16Protocol::decode(const QCanBusFrame& frame) const {
 //=============================================================================
 
 QString PD16Protocol::buildChannelPrefix(IOType ioType, uint8_t ioIndex) const {
-    return QString("%1_%2_%3")
-        .arg(m_devicePrefix)
-        .arg(getIOTypeName(ioType))
-        .arg(ioIndex);
+    return QString("%1_%2_%3").arg(m_devicePrefix).arg(getIOTypeName(ioType)).arg(ioIndex);
 }
 
 //=============================================================================
@@ -313,8 +310,7 @@ QString PD16Protocol::buildChannelPrefix(IOType ioType, uint8_t ioIndex) const {
 //=============================================================================
 
 std::vector<std::pair<QString, ChannelValue>>
-PD16Protocol::decodeInputStatus(const QByteArray& payload,
-                                 const QString& /*devicePrefix*/) const {
+PD16Protocol::decodeInputStatus(const QByteArray& payload, const QString& /*devicePrefix*/) const {
     if (payload.size() < INPUT_STATUS_MIN_SIZE) {
         return {};
     }
@@ -335,8 +331,7 @@ PD16Protocol::decodeInputStatus(const QByteArray& payload,
 }
 
 std::vector<std::pair<QString, ChannelValue>>
-PD16Protocol::decodeOutputStatus(const QByteArray& payload,
-                                  const QString& /*devicePrefix*/) const {
+PD16Protocol::decodeOutputStatus(const QByteArray& payload, const QString& /*devicePrefix*/) const {
     if (payload.size() < OUTPUT_STATUS_MIN_SIZE) {
         return {};
     }
@@ -357,8 +352,7 @@ PD16Protocol::decodeOutputStatus(const QByteArray& payload,
 }
 
 std::vector<std::pair<QString, ChannelValue>>
-PD16Protocol::decodeDeviceStatus(const QByteArray& payload,
-                                  const QString& devicePrefix) const {
+PD16Protocol::decodeDeviceStatus(const QByteArray& payload, const QString& devicePrefix) const {
     if (payload.size() < DEVICE_STATUS_MIN_SIZE) {
         return {};
     }
@@ -367,9 +361,8 @@ PD16Protocol::decodeDeviceStatus(const QByteArray& payload,
 
     // Byte 0 bits 7-4: Status
     uint8_t status = (static_cast<uint8_t>(payload[0]) >> STATUS_NIBBLE_SHIFT) & STATUS_NIBBLE_MASK;
-    results.emplace_back(
-        devicePrefix + "_status",
-        ChannelValue{static_cast<double>(status), "", true});
+    results.emplace_back(devicePrefix + "_status",
+                         ChannelValue{static_cast<double>(status), "", true});
 
     // Firmware version from bytes 1-3
     uint8_t fwMajor = static_cast<uint8_t>(payload[1]) & FW_MAJOR_MASK;
@@ -377,9 +370,7 @@ PD16Protocol::decodeDeviceStatus(const QByteArray& payload,
     uint8_t fwBugfix = static_cast<uint8_t>(payload[FW_BUGFIX_BYTE]);
 
     double fwVersion = fwMajor + (fwMinor / FW_MINOR_SCALE) + (fwBugfix / FW_BUGFIX_SCALE);
-    results.emplace_back(
-        devicePrefix + "_firmwareVersion",
-        ChannelValue{fwVersion, "", true});
+    results.emplace_back(devicePrefix + "_firmwareVersion", ChannelValue{fwVersion, "", true});
 
     return results;
 }
@@ -553,9 +544,8 @@ uint16_t PD16Protocol::decodeUint16(const QByteArray& payload, int offset) {
         return 0;
     }
     // Big-endian
-    return static_cast<uint16_t>(
-        (static_cast<uint8_t>(payload[offset]) << 8) |
-        static_cast<uint8_t>(payload[offset + 1]));
+    return static_cast<uint16_t>((static_cast<uint8_t>(payload[offset]) << 8) |
+                                 static_cast<uint8_t>(payload[offset + 1]));
 }
 
 } // namespace devdash

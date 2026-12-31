@@ -65,9 +65,9 @@ Implementation phase documentation (for contributors working through the project
 
 ## Project Links
 
-- **Repository:** [github.com/yourorg/devdash](https://github.com/yourorg/devdash)
-- **Issue Tracker:** [github.com/yourorg/devdash/issues](https://github.com/yourorg/devdash/issues)
-- **Discussions:** [github.com/yourorg/devdash/discussions](https://github.com/yourorg/devdash/discussions)
+- **Repository:** [github.com/buildsheet-works/devdash](https://github.com/buildsheet-works/devdash)
+- **Issue Tracker:** [github.com/buildsheet-works/devdash/issues](https://github.com/buildsheet-works/devdash/issues)
+- **Discussions:** [github.com/buildsheet-works/devdash/discussions](https://github.com/buildsheet-works/devdash/discussions)
 
 ## External Resources
 

@@ -5,14 +5,14 @@
 
 #include "LogManager.h"
 
-#include <array>
-
 #include <QDateTime>
 #include <QDebug>
 #include <QFile>
 #include <QJsonDocument>
 #include <QMutexLocker>
 #include <QTextStream>
+
+#include <array>
 
 namespace devdash {
 
@@ -28,8 +28,7 @@ LogManager* g_logManager = nullptr;
  *
  * Installed via qInstallMessageHandler() to intercept all Qt log messages.
  */
-void devdashMessageHandler(QtMsgType type, const QMessageLogContext& context,
-                           const QString& msg) {
+void devdashMessageHandler(QtMsgType type, const QMessageLogContext& context, const QString& msg) {
     if (g_logManager) {
         g_logManager->handleMessage(type, context, msg);
     }
@@ -146,8 +145,7 @@ void LogManager::disableFileOutput() {
 // Ring Buffer Access
 //=============================================================================
 
-QJsonArray LogManager::getRecentLogs(int count, QtMsgType minLevel,
-                                     const QString& category) const {
+QJsonArray LogManager::getRecentLogs(int count, QtMsgType minLevel, const QString& category) const {
     QMutexLocker lock(&m_mutex);
 
     QJsonArray result;

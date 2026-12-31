@@ -25,7 +25,7 @@ sudo apt-get update && sudo apt-get install -y \
 
 ```bash
 # 1. Clone
-git clone https://github.com/yourorg/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # 2. Configure
@@ -49,7 +49,7 @@ If you're using VS Code with the Dev Containers extension:
 
 ```bash
 # 1. Clone
-git clone https://github.com/yourorg/devdash.git
+git clone https://github.com/buildsheet-works/devdash.git
 cd devdash
 
 # 2. Open in VS Code
@@ -127,4 +127,4 @@ cd /workspaces/devdash  # or your clone location
 ctest --test-dir build/dev --output-on-failure
 ```
 
-For more help, see [GitHub Issues](https://github.com/yourorg/devdash/issues).
+For more help, see [GitHub Issues](https://github.com/buildsheet-works/devdash/issues).

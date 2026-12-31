@@ -149,10 +149,10 @@ QCanBusFrame makeFrame(uint32_t frameId, const char* hexPayload) {
  * @param nameContains Substring to search for (case-insensitive)
  * @return Pointer to ChannelValue if found, nullptr otherwise
  */
-const devdash::ChannelValue* findChannel(
-    const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
-    const QString& nameContains) {
-    
+const devdash::ChannelValue*
+findChannel(const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
+            const QString& nameContains) {
+
     for (const auto& [name, value] : results) {
         if (name.toLower().contains(nameContains.toLower())) {
             return &value;
@@ -291,12 +291,9 @@ TEST_CASE("HaltechProtocol conversion functions", "[haltech][protocol]") {
     SECTION("applyConversion calculates correctly") {
         constexpr double RAW_VALUE = 1000.0;
 
-        REQUIRE(HaltechProtocol::applyConversion(ConversionType::Identity, RAW_VALUE) ==
-                RAW_VALUE);
-        REQUIRE(HaltechProtocol::applyConversion(ConversionType::DivideBy10, RAW_VALUE) ==
-                100.0);
-        REQUIRE(HaltechProtocol::applyConversion(ConversionType::DivideBy1000, RAW_VALUE) ==
-                1.0);
+        REQUIRE(HaltechProtocol::applyConversion(ConversionType::Identity, RAW_VALUE) == RAW_VALUE);
+        REQUIRE(HaltechProtocol::applyConversion(ConversionType::DivideBy10, RAW_VALUE) == 100.0);
+        REQUIRE(HaltechProtocol::applyConversion(ConversionType::DivideBy1000, RAW_VALUE) == 1.0);
 
         // Gauge pressure: (x / 10) - 101.325
         REQUIRE_THAT(

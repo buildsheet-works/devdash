@@ -28,7 +28,7 @@ constexpr double TEST_GEAR_AS_DOUBLE = 3.0;
 class MockAdapter : public devdash::IProtocolAdapter {
     Q_OBJECT
 
-public:
+  public:
     explicit MockAdapter(QObject* parent = nullptr) : devdash::IProtocolAdapter(parent) {}
 
     [[nodiscard]] bool start() override {
@@ -69,7 +69,7 @@ public:
         emit channelUpdated(name, channelValue);
     }
 
-private:
+  private:
     bool m_running{false};
     QHash<QString, devdash::ChannelValue> m_channels;
 };
@@ -162,8 +162,8 @@ TEST_CASE("DataBroker profile loading", "[core][databroker]") {
 
     SECTION("skips unknown property names with warning") {
         QJsonObject mappings;
-        mappings["RPM"] = "rpm";  // Valid
-        mappings["UNKNOWN_CHANNEL"] = "nonExistentProperty";  // Invalid target
+        mappings["RPM"] = "rpm";                             // Valid
+        mappings["UNKNOWN_CHANNEL"] = "nonExistentProperty"; // Invalid target
 
         QJsonObject profile;
         profile["channelMappings"] = mappings;
@@ -209,8 +209,7 @@ TEST_CASE("DataBroker receives channel updates with profile mapping", "[core][da
         broker.processQueueForTesting();
 
         REQUIRE(spy.count() == 1);
-        REQUIRE_THAT(broker.throttlePosition(),
-                     Catch::Matchers::WithinRel(TEST_THROTTLE_PERCENT));
+        REQUIRE_THAT(broker.throttlePosition(), Catch::Matchers::WithinRel(TEST_THROTTLE_PERCENT));
     }
 
     SECTION("coolant temperature updates via ECT abbreviation") {
@@ -292,7 +291,7 @@ TEST_CASE("DataBroker handles no profile loaded", "[core][databroker]") {
     auto* mockAdapter = new MockAdapter();
     broker.setAdapter(std::unique_ptr<devdash::IProtocolAdapter>(mockAdapter));
 
-    REQUIRE(broker.start());  // Should succeed with warning
+    REQUIRE(broker.start()); // Should succeed with warning
 
     SECTION("all channel updates are ignored without mappings") {
         QSignalSpy rpmSpy(&broker, &devdash::DataBroker::rpmChanged);
@@ -386,7 +385,7 @@ TEST_CASE("DataBroker invalid channel values", "[core][databroker]") {
         REQUIRE(broker.rpm() == TEST_RPM_VALUE);
 
         // Send invalid value - should be ignored
-        devdash::ChannelValue invalidValue{0.0, "RPM", false};  // valid = false
+        devdash::ChannelValue invalidValue{0.0, "RPM", false}; // valid = false
         emit mockAdapter->channelUpdated("rpm", invalidValue);
         broker.processQueueForTesting();
 
@@ -412,7 +411,8 @@ TEST_CASE("DataBroker invalid channel values", "[core][databroker]") {
 TEST_CASE("Profile channel mappings match protocol definition", "[core][databroker][typesafety]") {
     // Load the actual Haltech protocol definition
     // Use paths relative to SOURCE_DIR (works from both project root and build dir)
-    QString protocolPath = QString(SOURCE_DIR) + "/protocols/haltech/haltech-can-protocol-v2.35.json";
+    QString protocolPath =
+        QString(SOURCE_DIR) + "/protocols/haltech/haltech-can-protocol-v2.35.json";
     QString profilePath = QString(SOURCE_DIR) + "/profiles/haltech-vcan.json";
 
     devdash::HaltechProtocol protocol;

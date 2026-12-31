@@ -1,8 +1,10 @@
 #pragma once
 
 #include "core/interfaces/IUnitConverter.h"
+
 #include <QHash>
 #include <QString>
+
 #include <functional>
 
 namespace devdash {
@@ -26,8 +28,7 @@ class DefaultUnitConverter : public IUnitConverter {
     [[nodiscard]] double convert(double value, const QString& fromUnit,
                                  const QString& toUnit) const override;
 
-    [[nodiscard]] bool canConvert(const QString& fromUnit,
-                                  const QString& toUnit) const override;
+    [[nodiscard]] bool canConvert(const QString& fromUnit, const QString& toUnit) const override;
 
   private:
     using ConversionFunc = std::function<double(double)>;

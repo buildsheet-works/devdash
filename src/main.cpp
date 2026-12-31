@@ -245,13 +245,14 @@ int main(int argc, char* argv[]) {
         devtools->registerWindow("headunit", headunitWindow->window());
     }
 
-    if (!devtools->start(18080)) {
+    if (!devtools->start()) {
         qWarning() << "Failed to start DevTools server (MCP integration disabled)";
     }
 
     // Start data acquisition
     if (!dataBroker->start()) {
-        qCWarning(devdash::logBroker) << "Failed to start data broker, continuing without live data";
+        qCWarning(devdash::logBroker)
+            << "Failed to start data broker, continuing without live data";
     }
 
     int result = QGuiApplication::exec();

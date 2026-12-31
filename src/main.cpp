@@ -251,7 +251,8 @@ int main(int argc, char* argv[]) {
 
     // Start data acquisition
     if (!dataBroker->start()) {
-        qCWarning(devdash::logBroker) << "Failed to start data broker, continuing without live data";
+        qCWarning(devdash::logBroker)
+            << "Failed to start data broker, continuing without live data";
     }
 
     int result = QGuiApplication::exec();

@@ -135,8 +135,8 @@ bool HaltechProtocol::loadDefinition(const QString& path) {
     // Build decoder lookup table from loaded definitions
     buildDecoderTable();
 
-    qDebug() << "HaltechProtocol: Loaded" << m_frameDefinitions.size()
-             << "frame definitions from" << path;
+    qDebug() << "HaltechProtocol: Loaded" << m_frameDefinitions.size() << "frame definitions from"
+             << path;
     return !m_frameDefinitions.isEmpty();
 }
 
@@ -164,8 +164,8 @@ QSet<QString> HaltechProtocol::availableChannels() const {
 HaltechProtocol::FrameDecoder
 HaltechProtocol::createFrameDecoder(const FrameDefinition& frameDef) const {
     // Capture frame definition by value to ensure it outlives the lambda
-    return [this, frameDef](const QByteArray& payload)
-               -> std::vector<std::pair<QString, ChannelValue>> {
+    return [this,
+            frameDef](const QByteArray& payload) -> std::vector<std::pair<QString, ChannelValue>> {
         std::vector<std::pair<QString, ChannelValue>> results;
 
         for (const auto& channelDef : frameDef.channels) {
@@ -201,9 +201,8 @@ HaltechProtocol::decode(const QCanBusFrame& frame) const {
     return {};
 }
 
-std::optional<ChannelValue> HaltechProtocol::decodeChannel(
-    const ChannelDefinition& channelDef,
-    const QByteArray& payload) const {
+std::optional<ChannelValue> HaltechProtocol::decodeChannel(const ChannelDefinition& channelDef,
+                                                           const QByteArray& payload) const {
 
     if (channelDef.byteIndices.empty()) {
         return std::nullopt;
@@ -288,7 +287,7 @@ ConversionType HaltechProtocol::parseConversion(const QString& formula) {
 double HaltechProtocol::applyConversion(ConversionType type, double rawValue) {
     // Using a lookup table instead of switch for consistency with our pattern
     // Note: For simple enums with direct value mapping, a static table is efficient
-    
+
     struct ConversionOp {
         std::function<double(double)> apply;
     };
@@ -324,9 +323,8 @@ uint16_t HaltechProtocol::decodeUint16(const QByteArray& payload, int offset) {
         return 0;
     }
     // Big-endian (Haltech standard)
-    return static_cast<uint16_t>(
-        (static_cast<uint8_t>(payload[offset]) << 8) |
-        static_cast<uint8_t>(payload[offset + 1]));
+    return static_cast<uint16_t>((static_cast<uint8_t>(payload[offset]) << 8) |
+                                 static_cast<uint8_t>(payload[offset + 1]));
 }
 
 int16_t HaltechProtocol::decodeInt16(const QByteArray& payload, int offset) {

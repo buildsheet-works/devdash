@@ -2,12 +2,13 @@
 // Test file - numeric literals are test data and self-documenting
 
 #include "core/conversion/DefaultUnitConverter.h"
+
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 
 using namespace devdash;
-using Catch::Matchers::WithinRel;
 using Catch::Matchers::WithinAbs;
+using Catch::Matchers::WithinRel;
 
 TEST_CASE("DefaultUnitConverter - Temperature conversions", "[unit-converter][temperature]") {
     DefaultUnitConverter converter;

@@ -86,10 +86,10 @@ struct FrameDefinition {
  * @see HaltechAdapter for CAN bus I/O
  */
 class HaltechProtocol {
-public:
+  public:
     /// Decoder function signature for frame handlers
-    using FrameDecoder = std::function<std::vector<std::pair<QString, ChannelValue>>(
-        const QByteArray& payload)>;
+    using FrameDecoder =
+        std::function<std::vector<std::pair<QString, ChannelValue>>(const QByteArray& payload)>;
 
     HaltechProtocol();
 
@@ -228,7 +228,7 @@ public:
      */
     [[nodiscard]] static double applyConversion(ConversionType type, double rawValue);
 
-private:
+  private:
     /// Frame definitions loaded from JSON, keyed by frame ID
     QHash<uint32_t, FrameDefinition> m_frameDefinitions;
 
@@ -259,9 +259,8 @@ private:
      * @param payload Raw CAN payload bytes
      * @return Decoded channel value, or nullopt if payload too short
      */
-    [[nodiscard]] std::optional<ChannelValue> decodeChannel(
-        const ChannelDefinition& channelDef,
-        const QByteArray& payload) const;
+    [[nodiscard]] std::optional<ChannelValue> decodeChannel(const ChannelDefinition& channelDef,
+                                                            const QByteArray& payload) const;
 
     /**
      * @brief Convert channel name to camelCase.

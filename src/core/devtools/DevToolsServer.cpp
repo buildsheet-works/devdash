@@ -61,8 +61,7 @@ bool DevToolsServer::start(quint16 port) {
         return false;
     }
 
-    connect(m_server.get(), &QTcpServer::newConnection, this,
-            &DevToolsServer::onNewConnection);
+    connect(m_server.get(), &QTcpServer::newConnection, this, &DevToolsServer::onNewConnection);
 
     qInfo() << "DevToolsServer: Listening on http://127.0.0.1:" << port;
     return true;
@@ -180,12 +179,11 @@ void DevToolsServer::handleRequest(QTcpSocket* socket, const QByteArray& request
 // Response Helpers
 //=============================================================================
 
-void DevToolsServer::sendResponse(QTcpSocket* socket, int statusCode,
-                                   const QString& statusText, const QString& contentType,
-                                   const QByteArray& body) {
+void DevToolsServer::sendResponse(QTcpSocket* socket, int statusCode, const QString& statusText,
+                                  const QString& contentType, const QByteArray& body) {
     QByteArray response;
-    response.append("HTTP/1.1 " + QByteArray::number(statusCode) + " " +
-                    statusText.toUtf8() + "\r\n");
+    response.append("HTTP/1.1 " + QByteArray::number(statusCode) + " " + statusText.toUtf8() +
+                    "\r\n");
     response.append("Content-Type: " + contentType.toUtf8() + "\r\n");
     response.append("Content-Length: " + QByteArray::number(body.size()) + "\r\n");
     response.append("Access-Control-Allow-Origin: *\r\n"); // Allow CORS for browser debugging

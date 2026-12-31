@@ -175,8 +175,8 @@ void HaltechAdapter::processFrame(const QCanBusFrame& frame) {
     qDebug() << "HaltechAdapter: Decoded" << decoded.size() << "channels from frame" << Qt::hex
              << frame.frameId();
     for (const auto& [channelName, value] : decoded) {
-        qDebug() << "HaltechAdapter: Channel:" << channelName << "=" << value.value
-                 << value.unit << "(valid:" << value.valid << ")";
+        qDebug() << "HaltechAdapter: Channel:" << channelName << "=" << value.value << value.unit
+                 << "(valid:" << value.valid << ")";
         m_channels[channelName] = value;
         emit channelUpdated(channelName, value);
     }

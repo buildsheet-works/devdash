@@ -13,6 +13,7 @@
 #include <QJsonObject>
 #include <QMutex>
 #include <QObject>
+
 #include <deque>
 #include <memory>
 
@@ -47,7 +48,7 @@ void devdashMessageHandler(QtMsgType type, const QMessageLogContext& context, co
 class LogManager : public QObject {
     Q_OBJECT
 
-public:
+  public:
     /**
      * @brief Get the singleton instance.
      */
@@ -104,8 +105,7 @@ public:
      * @param category Filter by category name (empty = all categories)
      * @return JSON array of log entries with timestamps and context
      */
-    QJsonArray getRecentLogs(int count = DEFAULT_LOG_COUNT,
-                             QtMsgType minLevel = QtDebugMsg,
+    QJsonArray getRecentLogs(int count = DEFAULT_LOG_COUNT, QtMsgType minLevel = QtDebugMsg,
                              const QString& category = QString()) const;
 
     /**
@@ -135,7 +135,7 @@ public:
 
     ~LogManager() override;
 
-signals:
+  signals:
     /**
      * @brief Emitted when a new log entry is added.
      *
@@ -143,7 +143,7 @@ signals:
      */
     void logAdded(const QJsonObject& entry);
 
-private:
+  private:
     LogManager();
 
     // Allow global message handler to access handleMessage()

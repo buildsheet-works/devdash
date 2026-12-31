@@ -45,7 +45,7 @@ class HaltechAdapter : public IProtocolAdapter {
 
     void processFrame(const QCanBusFrame& frame);
 
-  private:  // NOLINT(readability-redundant-access-specifiers) - Required for MOC
+  private: // NOLINT(readability-redundant-access-specifiers) - Required for MOC
     QString m_interface;
     std::unique_ptr<QCanBusDevice> m_canDevice;
     HaltechProtocol m_protocol;

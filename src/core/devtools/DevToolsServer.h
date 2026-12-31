@@ -44,7 +44,7 @@ namespace devdash {
 class DevToolsServer : public QObject {
     Q_OBJECT
 
-public:
+  public:
     /**
      * @brief Construct DevToolsServer.
      * @param broker Pointer to DataBroker for telemetry access
@@ -90,12 +90,12 @@ public:
      */
     [[nodiscard]] bool isRunning() const;
 
-private slots:
+  private slots:
     void onNewConnection();
     void onClientReadyRead();
     void onClientDisconnected();
 
-private:
+  private:
     void handleRequest(QTcpSocket* socket, const QByteArray& requestData);
     void sendResponse(QTcpSocket* socket, int statusCode, const QString& statusText,
                       const QString& contentType, const QByteArray& body);

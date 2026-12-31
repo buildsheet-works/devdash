@@ -102,8 +102,8 @@ void resolveConfigPaths(QJsonObject& adapterConfig, const QString& profileDir) {
         if (!protocolFile.isEmpty()) {
             QString resolvedPath = resolveFilePath(protocolFile, profileDir);
             adapterConfig[CONFIG_KEY_PROTOCOL_FILE] = resolvedPath;
-            qDebug() << "ProtocolAdapterFactory: Resolved protocol file path:"
-                     << protocolFile << "->" << resolvedPath;
+            qDebug() << "ProtocolAdapterFactory: Resolved protocol file path:" << protocolFile
+                     << "->" << resolvedPath;
         }
     }
 }

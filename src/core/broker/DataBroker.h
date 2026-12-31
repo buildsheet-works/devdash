@@ -277,22 +277,24 @@ class DataBroker : public QObject {
     void initializeChannelHandlers();
 
     /**
-     * @brief Create a handler lambda for a channel that updates a member variable and emits a signal.
+     * @brief Create a handler lambda for a channel that updates a member variable and emits a
+     * signal.
      *
-     * This helper reduces cognitive complexity by extracting the common pattern used by all handlers.
+     * This helper reduces cognitive complexity by extracting the common pattern used by all
+     * handlers.
      *
      * @tparam T The type of the member variable (double or int)
      * @param member Reference to the member variable to update
      * @param signal Pointer to the signal member function to emit
      * @return Lambda function that handles channel updates
      */
-    template<typename T>
+    template <typename T>
     auto makeChannelHandler(T& member, void (DataBroker::*signal)()) {
         return [this, &member, signal](double value) {
             auto typedValue = static_cast<T>(value);
             if (member != typedValue) {
                 member = typedValue;
-                emit (this->*signal)();
+                emit(this->*signal)();
             }
         };
     }

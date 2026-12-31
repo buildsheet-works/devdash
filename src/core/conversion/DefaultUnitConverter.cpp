@@ -1,4 +1,5 @@
 #include "DefaultUnitConverter.h"
+
 #include <cmath>
 
 namespace devdash {
@@ -12,45 +13,45 @@ namespace devdash {
  */
 namespace {
 // Temperature conversion constants
-constexpr double KELVIN_TO_CELSIUS_OFFSET = 273.15;  // K to °C offset
-constexpr double FAHRENHEIT_OFFSET = 32.0;           // Freezing point of water in °F
-constexpr double CELSIUS_TO_FAHRENHEIT_RATIO = 9.0 / 5.0;  // °C to °F multiplier
-constexpr double FAHRENHEIT_TO_CELSIUS_RATIO = 5.0 / 9.0;  // °F to °C multiplier
+constexpr double KELVIN_TO_CELSIUS_OFFSET = 273.15;       // K to °C offset
+constexpr double FAHRENHEIT_OFFSET = 32.0;                // Freezing point of water in °F
+constexpr double CELSIUS_TO_FAHRENHEIT_RATIO = 9.0 / 5.0; // °C to °F multiplier
+constexpr double FAHRENHEIT_TO_CELSIUS_RATIO = 5.0 / 9.0; // °F to °C multiplier
 
 // Pressure conversion factors
-constexpr double KPA_TO_PSI = 0.145038;    // Kilopascals to pounds per square inch
-constexpr double KPA_TO_BAR = 0.01;        // Kilopascals to bar
-constexpr double KPA_TO_INHG = 0.2953;     // Kilopascals to inches of mercury
-constexpr double PSI_TO_BAR = 0.0689476;   // PSI to bar
-constexpr double PSI_TO_INHG = 2.03602;    // PSI to inches of mercury
-constexpr double BAR_TO_INHG = 29.53;      // Bar to inches of mercury
+constexpr double KPA_TO_PSI = 0.145038;  // Kilopascals to pounds per square inch
+constexpr double KPA_TO_BAR = 0.01;      // Kilopascals to bar
+constexpr double KPA_TO_INHG = 0.2953;   // Kilopascals to inches of mercury
+constexpr double PSI_TO_BAR = 0.0689476; // PSI to bar
+constexpr double PSI_TO_INHG = 2.03602;  // PSI to inches of mercury
+constexpr double BAR_TO_INHG = 29.53;    // Bar to inches of mercury
 
 // Speed conversion factors
-constexpr double KMH_TO_MPH = 0.621371;    // Kilometers per hour to miles per hour
-constexpr double KMH_TO_MS = 1.0 / 3.6;    // Kilometers per hour to meters per second
-constexpr double MPH_TO_MS = 0.44704;      // Miles per hour to meters per second
+constexpr double KMH_TO_MPH = 0.621371; // Kilometers per hour to miles per hour
+constexpr double KMH_TO_MS = 1.0 / 3.6; // Kilometers per hour to meters per second
+constexpr double MPH_TO_MS = 0.44704;   // Miles per hour to meters per second
 
 // Distance conversion factors
-constexpr double KM_TO_MI = 0.621371;      // Kilometers to miles
-constexpr double KM_TO_M = 1000.0;         // Kilometers to meters
-constexpr double KM_TO_FT = 3280.84;       // Kilometers to feet
-constexpr double MI_TO_M = 1609.34;        // Miles to meters
-constexpr double MI_TO_FT = 5280.0;        // Miles to feet
-constexpr double M_TO_FT = 3.28084;        // Meters to feet
-constexpr double M_TO_MM = 1000.0;         // Meters to millimeters
-constexpr double M_TO_IN = 39.3701;        // Meters to inches
-constexpr double FT_TO_IN = 12.0;          // Feet to inches
-constexpr double MM_TO_IN = 1.0 / 25.4;    // Millimeters to inches
-constexpr double IN_TO_MM = 25.4;          // Inches to millimeters
+constexpr double KM_TO_MI = 0.621371;   // Kilometers to miles
+constexpr double KM_TO_M = 1000.0;      // Kilometers to meters
+constexpr double KM_TO_FT = 3280.84;    // Kilometers to feet
+constexpr double MI_TO_M = 1609.34;     // Miles to meters
+constexpr double MI_TO_FT = 5280.0;     // Miles to feet
+constexpr double M_TO_FT = 3.28084;     // Meters to feet
+constexpr double M_TO_MM = 1000.0;      // Meters to millimeters
+constexpr double M_TO_IN = 39.3701;     // Meters to inches
+constexpr double FT_TO_IN = 12.0;       // Feet to inches
+constexpr double MM_TO_IN = 1.0 / 25.4; // Millimeters to inches
+constexpr double IN_TO_MM = 25.4;       // Inches to millimeters
 
 // Angle conversion factors
-constexpr double RAD_TO_DEG = 180.0 / M_PI;  // Radians to degrees
-constexpr double DEG_TO_RAD = M_PI / 180.0;  // Degrees to radians
+constexpr double RAD_TO_DEG = 180.0 / M_PI; // Radians to degrees
+constexpr double DEG_TO_RAD = M_PI / 180.0; // Degrees to radians
 
 // Volume conversion factors
-constexpr double L_TO_GAL_US = 0.264172;   // Liters to US gallons
-constexpr double L_TO_GAL_UK = 0.219969;   // Liters to UK (imperial) gallons
-constexpr double L_TO_ML = 1000.0;         // Liters to milliliters
+constexpr double L_TO_GAL_US = 0.264172; // Liters to US gallons
+constexpr double L_TO_GAL_UK = 0.219969; // Liters to UK (imperial) gallons
+constexpr double L_TO_ML = 1000.0;       // Liters to milliliters
 } // namespace
 
 /**
@@ -106,8 +107,7 @@ double DefaultUnitConverter::convert(double value, const QString& fromUnit,
  * @param toUnit Target unit
  * @return true if conversion is registered, false otherwise
  */
-bool DefaultUnitConverter::canConvert(const QString& fromUnit,
-                                      const QString& toUnit) const {
+bool DefaultUnitConverter::canConvert(const QString& fromUnit, const QString& toUnit) const {
     if (fromUnit == toUnit) {
         return true;
     }

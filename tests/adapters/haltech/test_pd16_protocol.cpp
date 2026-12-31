@@ -142,10 +142,10 @@ QCanBusFrame makeFrame(uint32_t frameId, const char* hexPayload) {
 /**
  * @brief Find a channel by name substring in decode results.
  */
-const devdash::ChannelValue* findChannel(
-    const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
-    const QString& nameContains) {
-    
+const devdash::ChannelValue*
+findChannel(const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
+            const QString& nameContains) {
+
     for (const auto& [name, value] : results) {
         if (name.contains(nameContains, Qt::CaseInsensitive)) {
             return &value;
@@ -157,9 +157,8 @@ const devdash::ChannelValue* findChannel(
 /**
  * @brief Check if any channel name contains the given substring.
  */
-bool hasChannel(
-    const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
-    const QString& nameContains) {
+bool hasChannel(const std::vector<std::pair<QString, devdash::ChannelValue>>& results,
+                const QString& nameContains) {
     return findChannel(results, nameContains) != nullptr;
 }
 
@@ -468,7 +467,7 @@ TEST_CASE("PD16Protocol handles edge cases", "[pd16][protocol]") {
 
     SECTION("fallback mode works without JSON") {
         REQUIRE(protocol.usingFallback());
-        
+
         // Should still decode with hardcoded fallback
         uint32_t frameId = BASE_ID_DEVICE_A + FRAME_OFFSET_INPUT_STATUS;
         QCanBusFrame frame = makeFrame(frameId, "6101138802EE03E8");

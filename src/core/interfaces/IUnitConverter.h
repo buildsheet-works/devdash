@@ -46,8 +46,7 @@ class IUnitConverter {
      * @param toUnit Target unit
      * @return true if conversion is supported
      */
-    [[nodiscard]] virtual bool canConvert(const QString& fromUnit,
-                                          const QString& toUnit) const = 0;
+    [[nodiscard]] virtual bool canConvert(const QString& fromUnit, const QString& toUnit) const = 0;
 };
 
 } // namespace devdash

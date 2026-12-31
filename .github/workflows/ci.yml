@@ -85,7 +85,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            cmake ninja-build gcovr \
+            cmake ninja-build gcovr llvm \
             qt6-base-dev qt6-declarative-dev \
             qt6-multimedia-dev qt6-serialbus-dev \
             qml6-module-qtquick qml6-module-qtquick-controls \
@@ -108,7 +108,8 @@ jobs:
 
       - name: Generate coverage report
         run: |
-          gcovr --root . \
+          gcovr build/dev/src --root . \
+            --gcov-executable "llvm-cov gcov" \
             --filter src/ \
             --exclude tests/ \
             --exclude build/ \
